@@ -167,7 +167,7 @@ const CAPITAL_HIGHLIGHTS = [
 
 const MOAT_LAYERS = [
   { title: 'First Hempcrete Community in Austin', description: 'No comparable product exists in the fastest-growing metro in America.' },
-  { title: '380 Acres in the Path of Growth', description: 'Bastrop County, 30 min from downtown Austin. Land at this scale cannot be replicated.' },
+  { title: '376 Acres in the Path of Growth', description: 'Bastrop County, 30 min from downtown Austin. Land at this scale cannot be replicated.' },
   { title: 'Regulatory Advantage', description: 'No zoning in Bastrop County. Hempcrete codes adopted in Texas. 6-12 month timeline vs 18-24 in Austin.' },
   { title: 'Conservation Ecosystem', description: '90%+ land preserved with tax-advantaged easements. Exceeds LPHCP environmental requirements.' },
   { title: 'Proven Team', description: '$855M+ raised for real estate projects. 200+ transactions. 70+ eco communities analyzed.' },
@@ -327,7 +327,7 @@ export default function InvestorOverviewPage() {
           <FadeIn>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 border border-primary-100 mb-8">
               <MapPin className="w-3.5 h-3.5 text-primary-600" />
-              <span className="font-accent text-sm font-medium text-primary-700">380 Acres &middot; Greater Austin, TX</span>
+              <span className="font-accent text-sm font-medium text-primary-700">376 Acres &middot; Greater Austin, TX</span>
             </div>
           </FadeIn>
 
@@ -368,7 +368,7 @@ export default function InvestorOverviewPage() {
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-6 sm:gap-3 max-w-5xl">
               <div className="text-center sm:text-left">
                 <div className="font-display text-2xl md:text-3xl font-bold text-primary-800 whitespace-nowrap">
-                  380<span className="text-primary-500"> Acres</span>
+                  376<span className="text-primary-500"> Acres</span>
                 </div>
                 <div className="font-accent text-xs text-neutral-500 mt-0.5 uppercase tracking-wider">Texas Ranchland</div>
               </div>
@@ -491,7 +491,7 @@ export default function InvestorOverviewPage() {
         </div>
       </section>
 
-      {/* ═══ THE 380 ACRES - Data Room Teaser ═══ */}
+      {/* ═══ THE 376 ACRES - Data Room Teaser ═══ */}
       <section className="py-20 md:py-28 bg-white">
         <div className="section-container">
           <FadeIn>
@@ -501,7 +501,7 @@ export default function InvestorOverviewPage() {
                 Property Deep Dive
               </span>
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-neutral-900 mb-4">
-                How 380 Acres Become a Community
+                How 376 Acres Become a Community
               </h2>
               <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
                 Every acre has a purpose. Over 90% of the land is preserved for conservation and regenerative agriculture.
