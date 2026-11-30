@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { isValidEmail } from '@/lib/utils'
 import { appendApplicationToLeadsSheet } from '@/lib/leads/sheet'
+import { accessCode } from '@/lib/data-room-session'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Application Submissions API
@@ -334,6 +335,16 @@ async function sendUserReceipt(app: Application) {
           <a href="https://zcal.co/kellykrezek/25min" style="display:inline-block;background:#1E4528;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:600">Book your 25-minute call with Kelly →</a>
         </div>` : ''
 
+  // Investor-only data room access: link + the current access code
+  const dataRoomBlock = app.type === 'investor' ? `
+        <div style="border:1px solid #E6DFD0;border-radius:12px;padding:18px 20px;margin:0 0 24px">
+          <p style="color:#1E4528;font-weight:600;margin:0 0 6px">Your investor data room access</p>
+          <p style="color:#4a4540;line-height:1.6;margin:0 0 12px">The data room holds the investment deck, financial model and due diligence documents. Open it here and enter your access code:</p>
+          <p style="margin:0 0 6px"><a href="https://abundancia.life/data-room" style="color:#1E4528;font-weight:600">abundancia.life/data-room →</a></p>
+          <p style="color:#4a4540;margin:0">Access code: <strong style="color:#1A2E0A;font-size:16px;letter-spacing:1px">${escapeHtml(accessCode())}</strong></p>
+        </div>` : ''
+  const dataRoomText = app.type === 'investor' ? `\n\nYour investor data room: https://abundancia.life/data-room\nAccess code: ${accessCode()}` : ''
+
   // Full record of their answers, appended below the note
   const answerRows = Object.entries({ ...app.data })
     .filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))
@@ -378,6 +389,7 @@ async function sendUserReceipt(app: Application) {
         <h2 style="font-family:Georgia,serif;color:#1A2E0A;margin-bottom:8px">${greeting[app.type]}</h2>
         <p style="color:#4a4540;line-height:1.7;margin-bottom:24px">${note[app.type]}</p>
         ${bookingBlock}
+        ${dataRoomBlock}
         <div style="background:#f7f4ef;border-radius:12px;padding:16px 20px;margin-bottom:8px">
           <p style="color:#1E4528;font-weight:600;margin:0 0 4px">In the meantime, explore Abundancia:</p>
           <a href="https://abundancia.life/overview" style="color:#1E4528;display:block;margin-top:8px">→ Read the Executive Summary</a>
@@ -392,7 +404,7 @@ async function sendUserReceipt(app: Application) {
           You&apos;re receiving this because you applied at abundancia.life.
         </div>
       </div>`,
-    TextBody: `${greeting[app.type].replace(' 🌿','')}\n\n${plainNote}${bookingText}\n\n— Your application —\nName: ${app.firstName} ${app.lastName}\nEmail: ${app.email}${app.phone ? `\nPhone: ${app.phone}` : ''}\n${answerText}\n\nWith gratitude,\nKelly Krezek & the Abundancia Team\nNew Earth Development · Austin, Texas`,
+    TextBody: `${greeting[app.type].replace(' 🌿','')}\n\n${plainNote}${bookingText}${dataRoomText}\n\n— Your application —\nName: ${app.firstName} ${app.lastName}\nEmail: ${app.email}${app.phone ? `\nPhone: ${app.phone}` : ''}\n${answerText}\n\nWith gratitude,\nKelly Krezek & the Abundancia Team\nNew Earth Development · Austin, Texas`,
   })
 }
 
