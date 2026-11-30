@@ -154,7 +154,9 @@ function looksFakeName(raw: string): boolean {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { type, firstName, lastName, email, phone, ...rest } = body
+    // _hp (honeypot) and _t (load time) are bot checks, never part of the application record
+    const { type, firstName, lastName, email, phone, _hp: _ignoredHp, _t: _ignoredT, ...rest } = body
+    void _ignoredHp; void _ignoredT
 
     // 1) Honeypot — a hidden field only bots fill
     if (typeof body._hp === 'string' && body._hp.trim() !== '') {
