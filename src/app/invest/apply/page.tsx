@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { FadeIn } from '@/components/animation'
 import { isValidEmail } from '@/lib/utils'
 import { INVESTMENT_DISCLAIMER } from '@/lib/data/financials'
@@ -96,6 +96,17 @@ export default function InvestorApplyPage() {
   const [questions, setQuestions] = useState('')
   const [anything, setAnything] = useState('')
 
+  // Referral attribution (optional). Pre-filled from ?ref= or ?referredBy= so a
+  // partner like NERA can share a link that credits them automatically.
+  const [referredBy, setReferredBy] = useState('')
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search)
+      const r = (q.get('ref') || q.get('referredBy') || '').trim().slice(0, 120)
+      if (r) setReferredBy(r)
+    } catch { /* no-op */ }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -118,6 +129,7 @@ export default function InvestorApplyPage() {
           whyInterested, investmentTypes, pastExperience,
           accreditedStatus, investmentRange, timeline,
           livingInterest, austinExperience, questions, anything,
+          referredBy: referredBy.trim(),
         }),
       })
       if (!res.ok) throw new Error('Submission failed')
@@ -207,6 +219,10 @@ export default function InvestorApplyPage() {
                     <div>
                       <label className={labelCls}>Email Address *</label>
                       <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className={inputCls} placeholder="your@email.com" />
+                    </div>
+                    <div>
+                      <label htmlFor="referredBy" className={labelCls}>Who referred you? <span className="font-normal text-neutral-400">(optional)</span></label>
+                      <input id="referredBy" name="referredBy" type="text" maxLength={120} value={referredBy} onChange={e => setReferredBy(e.target.value)} className={inputCls} placeholder="A person or organization, if someone pointed you our way" />
                     </div>
                   </div>
                 </div>

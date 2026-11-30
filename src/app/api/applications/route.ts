@@ -103,6 +103,7 @@ function buildInvestorRow(app: Application): string[] {
     s(d.whyInterested), s(d.investmentTypes), s(d.pastExperience),
     s(d.accreditedStatus), s(d.investmentRange), s(d.timeline),
     s(d.livingInterest), s(d.austinExperience), s(d.questions), s(d.anything),
+    s(d.referredBy),
   ]
 }
 
@@ -205,6 +206,7 @@ export async function POST(request: Request) {
       await appendApplicationToLeadsSheet({
         id: app.id, type: app.type, firstName: app.firstName, lastName: app.lastName,
         email: app.email, phone: app.phone, submittedAt: app.submittedAt,
+        referredBy: typeof app.data.referredBy === 'string' ? app.data.referredBy.slice(0, 120) : '',
       })
     } catch (e) {
       console.error('combined Applications tab append failed:', e)
@@ -257,7 +259,7 @@ async function sendInternalNotification(app: Application) {
       const label = k.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase())
       return `<tr>
         <td style="padding:6px 0;color:#756f63;font-weight:600;width:200px;vertical-align:top">${label}</td>
-        <td style="padding:6px 0;color:#1A2E0A">${val}</td>
+        <td style="padding:6px 0;color:#1A2E0A">${escapeHtml(val)}</td>
       </tr>`
     }).join('')
 
