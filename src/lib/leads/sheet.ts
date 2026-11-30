@@ -75,6 +75,7 @@ export interface ApplicationRow {
   email: string
   phone: string
   submittedAt: string
+  referredBy?: string
 }
 
 // Appends to the combined "Applications" tab of the shared leads tracker.
@@ -83,7 +84,7 @@ export async function appendApplicationToLeadsSheet(app: ApplicationRow) {
   const token = await getAccessToken()
   const ts = new Date(app.submittedAt).toLocaleString('en-US', { timeZone: 'America/Chicago' })
   const label = app.type.charAt(0).toUpperCase() + app.type.slice(1)
-  const row = [label, app.firstName, app.lastName, app.email, app.phone, `${ts} CT`, app.id, 'New', '']
+  const row = [label, app.firstName, app.lastName, app.email, app.phone, `${ts} CT`, app.id, 'New', '', app.referredBy || '']
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${LEADS_SHEET_ID}/values/${encodeURIComponent('Applications')}!A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     {
