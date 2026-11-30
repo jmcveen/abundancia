@@ -42,7 +42,7 @@ const UNIT_DETAILS: Record<string, string> = {
 }
 
 const USE_OF_FUNDS_DETAILS: Record<string, string> = {
-  'Land Acquisition': '$3,505,253: securing the 376-acre site in Bastrop County with 40% down on the $6.5M purchase price, closing costs, and the first year of payments on the $3.9M land loan.',
+  'Land Acquisition': '$3,505,253: securing the 380-acre site in Bastrop County with 40% down on the $6.5M purchase price, closing costs, and the first year of payments on the $3.9M land loan.',
   'Amenities & Commercial': '$3,212,500: the community core that opens in Year 1, including the Community Center, the Wellness & Longevity Center, and the parks and recreation areas.',
   'Site Work': '$2,013,097: roads, water, power, fiber and the regenerative systems everything else depends on, front-loaded so later phases build onto finished ground.',
   'Operational Expenses': '$1,466,240: the team, the operating costs of a live site, and the marketing that turns the 10,000-person interest list into Phase 1 buyers.',
