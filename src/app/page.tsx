@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Modal } from '@/components/ui/Modal'
@@ -36,6 +36,9 @@ function CommunityJoinForm() {
   const [submitted, setSubmitted]       = useState(false)
   const [submittedInterests, setSubmittedInterests] = useState<JoinInterestId[]>([])
   const [error, setError]               = useState<string | null>(null)
+  // Bot protection: honeypot field + form-render timestamp
+  const hpRef = useRef<HTMLInputElement>(null)
+  const loadedAt = useRef<number>(Date.now())
 
   const toggle = useCallback((id: JoinInterestId) => {
     setInterests(prev => {
@@ -60,6 +63,8 @@ function CommunityJoinForm() {
           interests: selected,
           source: 'homepage-cta',
           capturedAt: new Date().toISOString(),
+          _hp: hpRef.current?.value || '',
+          _t: loadedAt.current,
         }),
       })
       if (!res.ok) throw new Error('Submission failed')
@@ -123,6 +128,16 @@ function CommunityJoinForm() {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-lg mx-auto space-y-5">
+      {/* Honeypot: hidden from real visitors; bots fill it and get silently dropped */}
+      <input
+        ref={hpRef}
+        type="text"
+        name="company_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] top-[-9999px] h-px w-px opacity-0"
+      />
       {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

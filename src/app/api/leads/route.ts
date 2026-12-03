@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { isValidEmail } from '@/lib/utils'
+import { checkLeadSubmission } from '@/lib/utils/lead-guard'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Lead Capture API
@@ -91,6 +92,14 @@ export async function POST(request: Request) {
         { error: 'A valid email address is required' },
         { status: 400 },
       )
+    }
+
+    // Bot protection: drop spam silently so bots don't learn to adapt
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+    const guard = checkLeadSubmission(body, ip, String(email))
+    if (guard.drop) {
+      console.warn('lead dropped as spam:', guard.reason)
+      return NextResponse.json({ success: true }, { status: 200 })
     }
 
     const lead: Lead = {
