@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { X, Leaf, Sprout, Home, TrendingUp, Handshake, ArrowRight } from 'lucide-react'
@@ -81,6 +81,9 @@ export function LeadCapturePopup() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submittedInterests, setSubmittedInterests] = useState<InterestId[]>([])
   const [error, setError] = useState<string | null>(null)
+  // Bot protection: honeypot field + form-render timestamp
+  const hpRef = useRef<HTMLInputElement>(null)
+  const loadedAt = useRef<number>(Date.now())
 
   const toggleInterest = useCallback((id: InterestId) => {
     setInterests(prev => {
@@ -116,6 +119,8 @@ export function LeadCapturePopup() {
           interests: selectedInterests,
           source: window.location.pathname,
           capturedAt: new Date().toISOString(),
+          _hp: hpRef.current?.value || '',
+          _t: loadedAt.current,
         }),
       })
 
@@ -200,6 +205,16 @@ export function LeadCapturePopup() {
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Honeypot: hidden from real visitors; bots fill it and get silently dropped */}
+                    <input
+                      ref={hpRef}
+                      type="text"
+                      name="company_website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute left-[-9999px] top-[-9999px] h-px w-px opacity-0"
+                    />
                     <div>
                       <label className="font-accent text-sm font-semibold text-neutral-700 mb-1.5 block">
                         First Name
